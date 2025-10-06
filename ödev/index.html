@@ -4,13 +4,163 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kek Tarifi</title>
+    <title>Web Sitesi Tanıtımı ve Chatbot</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #111827;
+            --text: #e5e7eb;
+            --muted: #94a3b8;
+            --brand: #22c55e;
+            --brand-700: #16a34a;
+            --ring: rgba(34, 197, 94, 0.35);
+        }
+
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            background: linear-gradient(180deg, #0b1220 0%, #0a0f1c 100%);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            padding: 96px 0 48px;
+            overflow: hidden;
+        }
+        .hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            color: var(--text);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        .hero__title {
+            margin: 14px 0 10px;
+            font-size: clamp(28px, 5vw, 48px);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        .hero__subtitle {
+            color: var(--muted);
+            font-size: clamp(14px, 2.5vw, 18px);
+            max-width: 760px;
+        }
+        .hero__cta {
+            margin-top: 22px;
+            display: inline-flex;
+            gap: 12px;
+        }
+        .btn {
+            appearance: none;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+            outline: none;
+        }
+        .btn--primary {
+            background: linear-gradient(180deg, var(--brand) 0%, var(--brand-700) 100%);
+            color: #0b0f1a;
+            box-shadow: 0 8px 24px var(--ring);
+        }
+        .btn--primary:active { transform: translateY(1px); }
+        .btn--ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+        }
+        .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+        /* Feature grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+            margin: 32px 0 8px;
+        }
+        .feature {
+            grid-column: span 12;
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.7), rgba(17, 24, 39, 0.35));
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 14px;
+            padding: 18px;
+            backdrop-filter: blur(8px);
+        }
+        .feature h3 { margin: 4px 0 6px; font-size: 18px; }
+        .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+        @media (min-width: 680px) {
+            .feature { grid-column: span 6; }
+        }
+        @media (min-width: 960px) {
+            .feature { grid-column: span 4; }
+        }
+
+        /* Content wrapper for legacy section below */
+        .content-card {
+            margin: 40px auto;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 16px;
+            padding: 20px;
+        }
+        img { border-radius: 10px; }
+        hr { border: 0; height: 1px; background: rgba(148, 163, 184, 0.2); }
+        a { color: var(--brand); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
 </head>
 <body>
     
-    <!--started-->
-   
+    <!-- Hero - Website intro -->
+    <section class="hero">
+        <div class="container">
+            <span class="hero__badge">💬 Akıllı Chatbot ile web sitenize güç katın</span>
+            <h1 class="hero__title">Web sitenizi tanıtın, soruları anında yanıtlayın.</h1>
+            <p class="hero__subtitle">Bu sayfaya hafif ve gömülü bir sohbet botu ekleyerek ziyaretçilerin sık sorulan sorularına anında yanıt verin. Kodlar tamamen tarayıcıda çalışır, kurulum gerektirmez ve kolayca özelleştirilebilir.</p>
+            <div class="hero__cta">
+                <button class="btn btn--primary" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">Örneği Gör</button>
+                <button class="btn btn--ghost" onclick="alert('Aşağıdaki chatbot yapılandırmasını düzenleyin: CHATBOT_CONFIG')">Hızlı Başlangıç</button>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <h3>⚡ Hızlı ve hafif</h3>
+                    <p>Harici bağımlılık yok. Tek HTML dosyasıyla çalışır.</p>
+                </div>
+                <div class="feature">
+                    <h3>🧩 Özelleştirilebilir</h3>
+                    <p>İstediğiniz anahtar kelimeleri ve cevapları tanımlayın.</p>
+                </div>
+                <div class="feature">
+                    <h3>📱 Mobil uyumlu</h3>
+                    <p>Tüm ekran boyutlarında modern bir görünüm.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!--started-->
+
+
+    <div class="container content-card">
     <h1><strong>Kakaolu Kek</strong></h1>
     <hr>
     <section>
@@ -22,7 +172,7 @@
     <hr>
    
     <aside>
-    <h4>Kakaolu Kek (Tam Kıvamında) Tarifi İçin Malzemeler</42>
+    <h4>Kakaolu Kek (Tam Kıvamında) Tarifi İçin Malzemeler</h4>
         <ul>
          <li>3 adet yumurta</li>
          <li>1,5 su bardağı toz şeker</li>
@@ -49,3 +199,162 @@
     </footer>
     <p>Not: Kürdan yardımıyla pişip pişmediğini kontrol edebiliriz. Kürdanı keke batırdığımızda temiz çıkıyorsa pişmiş demektir.</p>
     <h2>Afiyet olsun</h2>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <style>
+        .chatbot {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            bottom: calc(20px + env(safe-area-inset-bottom));
+            z-index: 50;
+        }
+        .chatbot__button {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, var(--brand) 0%, var(--brand-700) 100%);
+            color: #07120a;
+            border: none;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            box-shadow: 0 10px 30px var(--ring);
+            cursor: pointer;
+        }
+        .chatbot__panel {
+            position: absolute;
+            right: 0;
+            bottom: 70px;
+            bottom: calc(70px + env(safe-area-inset-bottom));
+            width: min(360px, 92vw);
+            background: var(--card);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 16px;
+            overflow: hidden;
+            display: none;
+        }
+        .chatbot__panel.open { display: block; }
+        .chatbot__header {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .chatbot__title { font-weight: 700; }
+        .chatbot__close {
+            background: transparent; border: 0; color: var(--text); font-size: 18px; cursor: pointer;
+        }
+        .chatbot__messages {
+            height: clamp(220px, 45vh, 380px);
+            overflow-y: auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .chatbot__message { max-width: 85%; padding: 10px 12px; border-radius: 12px; line-height: 1.35; }
+        .chatbot__message--bot { background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.18); }
+        .chatbot__message--user { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.28); margin-left: auto; }
+        .chatbot__input {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            border-top: 1px solid rgba(148, 163, 184, 0.18);
+        }
+        .chatbot__input input {
+            flex: 1;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 10px 12px;
+            outline: none;
+        }
+        .chatbot__input button { border-radius: 10px; padding: 10px 12px; }
+    </style>
+
+    <div class="chatbot" id="chatbot">
+        <div class="chatbot__panel" id="chatbot-panel" aria-live="polite">
+            <div class="chatbot__header">
+                <span class="chatbot__title">Sohbet Botu</span>
+                <button class="chatbot__close" id="chatbot-close" aria-label="Kapat">✕</button>
+            </div>
+            <div class="chatbot__messages" id="chatbot-messages"></div>
+            <form class="chatbot__input" id="chatbot-form">
+                <input id="chatbot-input" type="text" placeholder="Bir soru yazın..." autocomplete="off" required>
+                <button class="btn btn--primary" type="submit">Gönder</button>
+            </form>
+        </div>
+        <button class="chatbot__button" id="chatbot-toggle" aria-label="Sohbeti aç/kapat">💬</button>
+    </div>
+
+    <script>
+    // Basit kural tabanlı Q&A yapılandırması
+    const CHATBOT_CONFIG = {
+        welcome: "Merhaba! Ben yardımcı bot. Web sitemiz ve içerikler hakkında sorularınızı yanıtlayabilirim.",
+        fallback: "Bunu anlayamadım. Farklı bir şekilde sorar mısınız?",
+        knowledge: [
+            { q: /merhaba|selam|selamlar/i, a: "Merhaba! Nasıl yardımcı olabilirim?" },
+            { q: /site|web sitesi|tanıtım/i, a: "Bu sayfa, modern bir tanıtım alanı ve gömülü chatbot örneği içerir." },
+            { q: /chatbot|sohbet botu|sorular/i, a: "Chatbot anahtar kelimelere göre cevap verir; yapılandırmayı 'CHATBOT_CONFIG' içinde düzenleyin." },
+            { q: /kek|tarif|malzeme/i, a: "Kakaolu kek tarifini sayfanın alt kısmında bulabilirsiniz." },
+            { q: /iletisim|iletişim|email|e-?posta/i, a: "Şimdilik örnek bir sayfayız. Bu metni kendi iletişim bilgilerinizle değiştirin." }
+        ]
+    };
+
+    const state = {
+        open: false
+    };
+
+    const el = {
+        panel: document.getElementById('chatbot-panel'),
+        toggle: document.getElementById('chatbot-toggle'),
+        close: document.getElementById('chatbot-close'),
+        messages: document.getElementById('chatbot-messages'),
+        form: document.getElementById('chatbot-form'),
+        input: document.getElementById('chatbot-input')
+    };
+
+    function setOpen(next) {
+        state.open = next;
+        el.panel.classList.toggle('open', state.open);
+    }
+
+    function appendMessage(text, who = 'bot') {
+        const div = document.createElement('div');
+        div.className = `chatbot__message chatbot__message--${who}`;
+        div.textContent = text;
+        el.messages.appendChild(div);
+        el.messages.scrollTop = el.messages.scrollHeight;
+    }
+
+    function answerFor(question) {
+        for (const item of CHATBOT_CONFIG.knowledge) {
+            if (item.q.test(question)) return item.a;
+        }
+        return CHATBOT_CONFIG.fallback;
+    }
+
+    // Event handlers
+    el.toggle.addEventListener('click', () => {
+        const next = !state.open;
+        setOpen(next);
+        if (next && el.messages.childElementCount === 0) {
+            appendMessage(CHATBOT_CONFIG.welcome, 'bot');
+        }
+    });
+    el.close.addEventListener('click', () => setOpen(false));
+    el.form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = el.input.value.trim();
+        if (!text) return;
+        appendMessage(text, 'user');
+        const response = answerFor(text);
+        setTimeout(() => appendMessage(response, 'bot'), 150);
+        el.input.value = '';
+        el.input.focus();
+    });
+    </script>
